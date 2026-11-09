@@ -6,7 +6,7 @@ Motyw blokowy WordPress zbudowany na podstawie statycznego HTML oraz wtyczka z k
 
 - `reference/` — projekt odniesienia w HTML, CSS i JavaScript.
 - `wordpress/pracownia-www/` — motyw blokowy z szablonami Gutenberga.
-- `wordpress/pracownia-wycena/` — wtyczka z blokiem kalkulatora i ustawieniami.
+- `wordpress/pracownia-wycena/` — wtyczka z blokiem kalkulatora, ustawieniami i typem treści Realizacje.
 - `prd.md`, `shape-notes.md`, `context/foundation/` — wymagania i wyniki kolejnych lekcji.
 
 ## Uruchomienie lokalnie
@@ -16,6 +16,12 @@ Motyw blokowy WordPress zbudowany na podstawie statycznego HTML oraz wtyczka z k
 3. W panelu WordPressa włącz wtyczkę **Pracownia WWW — Wycena** i motyw **Pracownia WWW**. Ustaw tytuł witryny na **Pracownia WWW**.
 4. W **Ustawienia → Wycena strony** wpisz własny adres kontaktowy oraz ceny. Adres w stopce jest pobierany z tych samych ustawień. W repozytorium domyślnie jest `kontakt@example.com`.
 5. Otwórz stronę główną i sprawdź zmianę kwoty po zmianie liczby podstron oraz adres i treść linku e-mail.
+
+## Realizacje (CRUD)
+
+W lokalnym panelu **Realizacje → Dodaj realizację** utwórz wpis z tytułem, opisem i opcjonalnym zdjęciem. Opublikowany wpis pojawia się na stronie głównej i ma własną stronę. W panelu można go później odczytać, edytować oraz przenieść do kosza. Nie publikuj testowych ani fikcyjnych realizacji na stronie produkcyjnej.
+
+Typ treści używa zwykłych mechanizmów WordPressa i Gutenberga; nie wymaga osobnej tabeli ani zmiany ustawień odnośników. Linki pojedynczych realizacji mają postać `?prw_realizacja=slug`.
 
 Ustawienia zapisane w bazie WordPressa nie są częścią repozytorium. Początkowe kwoty 1500 zł + 300 zł za dodatkową podstronę są tylko przykładami.
 

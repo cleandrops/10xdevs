@@ -84,6 +84,12 @@ Po F-01 przejść do S-02, następnie S-03. Każdą zmianę sprawdzić lokalnie,
 - Automatyzacja wdrożeń przez SSH, pełne CI i integracja z zewnętrznym backlogiem. Nie odblokowują pierwszego wycinka i zwiększyłyby koszt pracy.
 - Rozszerzanie kalkulatora o pakiety, rabaty, płatności lub formularz. To jest poza zakresem MVP w `prd.md`.
 
+## Wymaganie Builder — Realizacje
+
+R-01: zasób CRUD „Realizacje” jest zrobiony i sprawdzony lokalnie. Administrator utworzył testowy wpis, odczytał go na stronie głównej i pojedynczej stronie, zmienił tytuł oraz przeniósł go do kosza. Po usunięciu strona główna wróciła do pustego stanu. Implementacja używa natywnego typu treści WordPressa i Gutenberga; szczegóły w `context/changes/realizacje-crud/review.md`. Produkcja nie została zmieniona.
+
+To domyka brakujący rodzaj funkcji wymagany dla Builder, ale M-01 wciąż czeka na S-02 i S-03 oraz końcową kontrolę przepływu. Nie oznaczamy całego MVP jako ukończonego.
+
 ## Milestone History
 
 - Przed M-01 powstał działający MVP: motyw, blok wyceny, ustawienia i wdrożenie. M-01 dotyczy jego dopracowania oraz ćwiczenia workflow, nie budowy od zera.

@@ -60,6 +60,10 @@ Odwiedzający ma dostęp tylko do publikowanej strony i kalkulatora. Edycja tre�
 
 Płatności, zamówienia, formularz wysyłany przez serwer, konta klientów, historia wycen, rabaty, wiele pakietów, integracje zewnętrzne i wielostronicowy serwis.
 
+## Rozszerzenie szkoleniowe — Realizacje
+
+Na potrzeby wymaganego w kursie zasobu CRUD studio może tworzyć, odczytywać, edytować i przenosić do kosza realizacje w panelu WordPressa. Opublikowane realizacje są widoczne na stronie głównej i pod własnym linkiem. Wpis ma tytuł, opis i opcjonalny obraz; nie przechowuje danych odwiedzających ani zapytań. Puste portfolio pokazuje neutralny komunikat. Publikacja prawdziwych realizacji wymaga materiałów i zgody właściciela projektu.
+
 ## Open Questions
 
 - Nazwa studia: „Pracownia WWW”; adres kontaktowy jest ustawiony lokalnie w WordPressie. W kodzie źródłowym pozostaje adres przykładowy. Robocze teksty oferty wymagają oceny przed publikacją.

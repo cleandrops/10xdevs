@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Pracownia WWW — Wycena
- * Description: Blok Gutenberga obliczający orientacyjną cenę strony WordPress.
- * Version: 0.1.0
+ * Plugin Name: Pracownia WWW — Wycena i realizacje
+ * Description: Blok wyceny oraz edytowalne realizacje studia.
+ * Version: 0.2.0
  * Requires at least: 6.6
  * Text Domain: pracownia-wycena
  */
@@ -10,6 +10,22 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+add_action( 'init', function () {
+	register_post_type( 'prw_realizacja', array(
+		'labels'       => array(
+			'name'          => 'Realizacje',
+			'singular_name' => 'Realizacja',
+			'add_new_item'  => 'Dodaj realizację',
+			'edit_item'     => 'Edytuj realizację',
+		),
+		'public'       => true,
+		'show_in_rest' => true,
+		'menu_icon'    => 'dashicons-portfolio',
+		'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+		'rewrite'      => false,
+	) );
+} );
 
 function prw_quote_defaults() {
 	return array(

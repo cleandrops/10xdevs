@@ -66,6 +66,8 @@ Text Domain: pracownia-www
 .realizacje h2 { font-size: clamp(39px,4vw,57px); line-height: 1.13; margin-bottom: 35px; }
 .realizacje .wp-block-post-template { gap: 18px; }
 .realizacja-card { height: 100%; background: #fff; border: 1px solid var(--line); padding: 28px; }
+.realizacja-card .wp-block-post-featured-image { margin: 0 0 20px; }
+.realizacja-card .wp-block-post-featured-image img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; }
 .realizacja-card h3 { font-size: 20px; margin-bottom: 14px; }
 .realizacja-card h3 a:hover, .realizacja-single a:hover { color: var(--green); }
 .realizacja-card .wp-block-post-excerpt { color: var(--muted); font-size: 14px; line-height: 1.7; }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pracownia WWW — Wycena i realizacje
  * Description: Blok wyceny oraz edytowalne realizacje studia.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Requires at least: 6.6
  * Text Domain: pracownia-wycena
  */
@@ -142,6 +142,7 @@ function prw_render_quote_calculator() {
 			<div class="price-breakdown"><div><span>Pakiet bazowy (<?php echo esc_html( $s['included_pages'] ); ?> <?php echo 1 === (int) $s['included_pages'] ? 'podstrona' : 'podstrony'; ?>)</span><strong class="prw-base-price"></strong></div><div><span>Dodatkowe podstrony (<?php echo esc_html( number_format_i18n( $s['extra_page_price'], 0 ) ); ?> zł za każdą)</span><strong class="prw-extra-price"></strong></div></div>
 			<div class="total-row"><span>Orientacyjnie</span><strong class="prw-total" aria-live="polite"></strong></div>
 			<a class="button button-dark button-full prw-email-link" href="mailto:<?php echo esc_attr( $s['contact_email'] ); ?>">Zapytaj o tę stronę <span aria-hidden="true">↗</span></a>
+			<p class="calculator-footnote"><button type="button" class="prw-copy-quote">Skopiuj podsumowanie</button> <span class="prw-copy-status" role="status" aria-live="polite"></span></p>
 			<p class="calculator-footnote">Kwoty są przykładowe. To wycena orientacyjna, a nie wiążąca oferta. Adres: <a href="mailto:<?php echo esc_attr( $s['contact_email'] ); ?>"><?php echo esc_html( $s['contact_email'] ); ?></a>.</p>
 		</div>
 	</div>
@@ -161,7 +162,7 @@ add_action( 'init', function () {
 		'prw-quote-view',
 		plugins_url( 'view.js', __FILE__ ),
 		array(),
-		'0.2.0',
+		'0.2.1',
 		true
 	);
 	register_block_type( __DIR__, array( 'render_callback' => 'prw_render_quote_calculator' ) );

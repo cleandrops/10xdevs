@@ -17,23 +17,23 @@ function element() {
     setAttribute( name, value ) { attributes.set( name, value ); },
     removeAttribute( name ) { attributes.delete( name ); },
     addEventListener( name, callback ) { listeners.set( name, callback ); },
-    dispatch( name ) { listeners.get( name )(); }
+    dispatch( name ) { return listeners.get( name )(); }
   };
 }
 
-function calculator( settings = {} ) {
+function calculator( settings = {}, clipboard = { writeText: async () => {} } ) {
   const data = {
     basePrice: '1500', includedPages: '1', extraPagePrice: '300',
     maxPages: '12', contactEmail: 'studio@example.test', ...settings
   };
   const parts = Object.fromEntries( [
     '.prw-page-count', '.prw-error', '.prw-base-price', '.prw-extra-price',
-    '.prw-total', '.prw-email-link', '.prw-decrease', '.prw-increase'
+    '.prw-total', '.prw-email-link', '.prw-copy-quote', '.prw-copy-status', '.prw-decrease', '.prw-increase'
   ].map( selector => [ selector, element() ] ) );
   parts[ '.prw-page-count' ].value = data.includedPages;
   const card = { dataset: data, querySelector: selector => parts[ selector ] };
   const document = { querySelectorAll: selector => selector === '.prw-calculator' ? [ card ] : [] };
-  vm.runInNewContext( script, { document, Intl } );
+  vm.runInNewContext( script, { document, Intl, navigator: { clipboard } } );
   const get = selector => parts[ selector ];
   return {
     get,
@@ -101,4 +101,18 @@ test( 'przyciski pokazują granice zakresu i wracają po korekcie', () => {
   assert.equal( c.get( '.prw-increase' ).disabled, false );
   c.enter( '1' );
   assert.equal( c.get( '.prw-decrease' ).disabled, true );
+} );
+
+test( 'kopiowanie używa aktualnej wyceny i nie działa dla błędnej liczby', async () => {
+  const copied = [];
+  const c = calculator( {}, { writeText: async text => { copied.push( text ); } } );
+  c.enter( '2' );
+  await c.get( '.prw-copy-quote' ).dispatch( 'click' );
+  assert.equal( amount( copied[ 0 ] ), 'Liczba podstron: 2. Orientacyjna wycena: 1800 zł.' );
+  assert.equal( c.get( '.prw-copy-status' ).textContent, 'Skopiowano.' );
+  c.enter( '0' );
+  assert.equal( c.get( '.prw-copy-quote' ).disabled, true );
+  assert.equal( c.get( '.prw-copy-status' ).textContent, '' );
+  await c.get( '.prw-copy-quote' ).dispatch( 'click' );
+  assert.equal( copied.length, 1 );
 } );

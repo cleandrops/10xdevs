@@ -23,10 +23,10 @@
 
 ## Materiały wymagane przez formularz
 
-1. Zrzut strony głównej lub widoku po zalogowaniu.
-2. Zrzut kalkulatora z wynikiem i sekcją „Moje wyceny”.
-3. Zrzut panelu „Realizacje” lub edycji realizacji. Lokalnie nie ma opublikowanych realizacji; można pokazać widok edycji testowej treści bez jej publikowania.
-4. Zrzut zielonych testów.
+1. Zrzut strony głównej — przygotowany w `../../../builder-submission/01-strona-glowna.png`.
+2. Zrzut kalkulatora z wynikiem — przygotowany w `../../../builder-submission/02-kalkulator.png`.
+3. Zrzut walidacji na telefonie — przygotowany w `../../../builder-submission/03-walidacja-mobile.png`. Lepszą alternatywą jest zrzut zalogowanej sekcji „Moje wyceny”, który pokaże kontrolę dostępu.
+4. Zrzut zielonych testów — do wykonania w terminalu po `npm run test:e2e` i `node --test tests/calculator.test.js`.
 
 ## Pola do uzupełnienia przez właściciela
 

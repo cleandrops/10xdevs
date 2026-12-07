@@ -24,6 +24,7 @@ test( 'odwiedzający widzi wycenę i zgodne z nią zapytanie e-mail', async ( { 
   expect( email.searchParams.get( 'body' ) ).toContain( `liczbą podstron: ${pages}` );
   expect( email.searchParams.get( 'body' ) ).toContain( `Pakiet bazowy (${included} podstron` );
   expect( numberFromPrice( email.searchParams.get( 'body' ).match( /Orientacyjna suma: ([^\n]*)/ )[ 1 ] ) ).toBe( expected );
+  await card.scrollIntoViewIfNeeded();
   await page.screenshot( { path: testInfo.outputPath( 'desktop.png' ) } );
 } );
 
@@ -40,6 +41,7 @@ test( 'telefon: błędna liczba blokuje wycenę, poprawa ją przywraca', async (
   await expect( contact ).toHaveAttribute( 'aria-disabled', 'true' );
   await expect( contact ).not.toHaveAttribute( 'href', /./ );
   expect( await page.evaluate( () => document.documentElement.scrollWidth <= window.innerWidth + 1 ) ).toBe( true );
+  await card.scrollIntoViewIfNeeded();
   await page.screenshot( { path: testInfo.outputPath( 'mobile-error.png' ) } );
 
   await input.fill( '1' );

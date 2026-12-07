@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pracownia WWW — Wycena i realizacje
  * Description: Blok wyceny oraz edytowalne realizacje studia.
- * Version: 0.2.1
+ * Version: 0.3.0
  * Requires at least: 6.6
  * Text Domain: pracownia-wycena
  */
@@ -10,6 +10,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/saved-quotes.php';
 
 add_action( 'init', function () {
 	register_post_type( 'prw_realizacja', array(
@@ -144,6 +146,7 @@ function prw_render_quote_calculator() {
 			<a class="button button-dark button-full prw-email-link" href="mailto:<?php echo esc_attr( $s['contact_email'] ); ?>">Zapytaj o tę stronę <span aria-hidden="true">↗</span></a>
 			<p class="calculator-footnote"><button type="button" class="prw-copy-quote">Skopiuj podsumowanie</button> <span class="prw-copy-status" role="status" aria-live="polite"></span></p>
 			<p class="calculator-footnote">Kwoty są przykładowe. To wycena orientacyjna, a nie wiążąca oferta. Adres: <a href="mailto:<?php echo esc_attr( $s['contact_email'] ); ?>"><?php echo esc_html( $s['contact_email'] ); ?></a>.</p>
+			<?php echo prw_render_saved_quotes( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Function returns escaped markup. ?>
 		</div>
 	</div>
 	<?php
@@ -162,7 +165,7 @@ add_action( 'init', function () {
 		'prw-quote-view',
 		plugins_url( 'view.js', __FILE__ ),
 		array(),
-		'0.2.1',
+		'0.3.0',
 		true
 	);
 	register_block_type( __DIR__, array( 'render_callback' => 'prw_render_quote_calculator' ) );

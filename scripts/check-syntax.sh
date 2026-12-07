@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 
 php -l wordpress/pracownia-www/functions.php
 php -l wordpress/pracownia-wycena/pracownia-wycena.php
+php -l wordpress/pracownia-wycena/saved-quotes.php
 
 for file in reference/*.js wordpress/pracownia-wycena/*.js; do
   node --check "$file"

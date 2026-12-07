@@ -1,0 +1,12 @@
+.prw-saved-quotes{border-top:1px solid #dce8df;margin-top:24px;padding-top:22px}
+.prw-saved-quotes h3{font-size:18px;margin:0 0 14px}
+.prw-saved-quotes>form{margin-bottom:14px}
+.prw-saved-quotes .button{border:1px solid #1f6b50;background:#e6f3e8;color:#17543f;padding:11px 14px;gap:0}
+.prw-saved-quotes .button:disabled{opacity:.5;cursor:not-allowed}
+.prw-saved-item{border-top:1px solid #e6ebe7;padding:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prw-saved-item p{margin:0 auto 0 0;font-size:13px;font-weight:700}
+.prw-saved-item form{display:flex;align-items:center;gap:7px}
+.calculator-body .prw-saved-item label{display:flex;align-items:center;gap:7px;font:inherit;font-size:12px;letter-spacing:normal}
+.prw-saved-item input{width:55px;padding:5px;border:1px solid #afc4b5;border-radius:3px}
+.prw-saved-item button{border:1px solid #afc4b5;background:#fff;border-radius:3px;padding:6px 9px;font-size:12px}
+.prw-saved-item button:hover{background:#e6f3e8}

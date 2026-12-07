@@ -64,6 +64,10 @@ Płatności, zamówienia, formularz wysyłany przez serwer, konta klientów, his
 
 Na potrzeby wymaganego w kursie zasobu CRUD studio może tworzyć, odczytywać, edytować i przenosić do kosza realizacje w panelu WordPressa. Opublikowane realizacje są widoczne na stronie głównej i pod własnym linkiem. Wpis ma tytuł, opis i opcjonalny obraz; nie przechowuje danych odwiedzających ani zapytań. Puste portfolio pokazuje neutralny komunikat. Publikacja prawdziwych realizacji wymaga materiałów i zgody właściciela projektu.
 
+## Rozszerzenie certyfikacyjne — Moje wyceny
+
+Zalogowany użytkownik może zapisać wycenę, odczytać własne zapisy, zmienić liczbę podstron i usunąć zapis. Dane należą do konta WordPress; zapis innej osoby nie jest dostępny do zmiany ani usunięcia. Goście nadal mogą używać publicznego kalkulatora. Jest to rozszerzenie szkoleniowe względem pierwotnego zakresu MVP, który nie przewidywał kont klientów ani historii wycen.
+
 ## Open Questions
 
 - Nazwa studia: „Pracownia WWW”; adres kontaktowy jest ustawiony lokalnie w WordPressie. W kodzie źródłowym pozostaje adres przykładowy. Robocze teksty oferty wymagają oceny przed publikacją.

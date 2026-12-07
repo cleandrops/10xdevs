@@ -23,10 +23,12 @@
     var copyStatus = card.querySelector( '.prw-copy-status' );
     var decrease = card.querySelector( '.prw-decrease' );
     var increase = card.querySelector( '.prw-increase' );
+    var savePages = card.querySelector( '.prw-save-pages' );
     var summary = null;
     function render() {
       var pages = Number( input.value );
       var result = input.value.trim() === '' ? null : quote( pages, settings );
+      if ( savePages ) { savePages.value = result ? String( pages ) : ''; savePages.form.querySelector( 'button[type="submit"]' ).disabled = ! result; }
       decrease.disabled = !! result && pages <= 1;
       increase.disabled = !! result && pages >= settings.maxPages;
       base.textContent = formatter.format( settings.basePrice );

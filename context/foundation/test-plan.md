@@ -28,6 +28,7 @@ Skala: **wysoki wpływ** = główny przepływ nie działa lub publicznie pokazuj
 | P1 | E-mail zawiera inną liczbę podstron lub kwotę niż widok albo trafia na błędny adres. | wysoki | średni | `prd.md`: FR-005, US-002; roadmapa S-03. |
 | P2 | Osoba bez uprawnień zmienia ceny lub adres kontaktowy. | wysoki | niski | `prd.md`: FR-006, US-004; to scenariusz nadużycia. Nie stwierdzono podatności. |
 | P2 | Zmiana parametrów przez administratora nie trafia do kolejnej wyceny. | średni | średni | `prd.md`: FR-004, US-003; parametry pochodzą z opcji WordPressa. |
+| P2 | Zalogowany użytkownik może zmienić lub usunąć zapis wyceny innej osoby. | wysoki | średni | `prd.md`: „Moje wyceny”; sprawdzenie właściciela w formularzach serwera. |
 | P3 | Kalkulator jest trudny w obsłudze na telefonie lub klawiaturą. | średni | średni | `prd.md`: kryteria sukcesu; przegląd UI M2L5 sprawdził jeden widok, wymaga ponawiania przy zmianach. |
 
 Najpierw weryfikujemy regułę z PRD, nie przepisujemy do asercji aktualnych wyników kodu. Przykład przy ustawieniach 1500 zł / 1 podstrona / 300 zł za dodatkową: 1 → 1500 zł, 2 → 1800 zł, 0 → brak wyceny. Przy innych ustawieniach test musi wyliczyć oczekiwanie z konfiguracji i reguły, bez kopiowania wyniku z UI.
@@ -55,3 +56,5 @@ Na razie nie dodajemy hooków, triggerów ani CI: projekt nie ma jeszcze testu z
 **Status:** faza 1 (F-01) wykonana lokalnie. Test sprawdza regułę dla 1 i 2 podstron, 0 jako błąd, powrót do poprawnej wartości, inne parametry i `mailto:`. Celowo usunięta dopłata w tymczasowej kopii `view.js` spowodowała trzy błędy testów. Następna faza: S-02, potem S-03; po nich ponownie przejrzeć mapę ryzyk. Test E2E pozostaje osobnym etapem kursu.
 
 **E2E — gotowe lokalnie:** `tests/e2e/calculator.spec.js` sprawdza integrację WordPress → HTML → JS → widoczna wycena i `mailto:` oraz mobilną walidację. Komenda `npm run test:e2e` wymaga uruchomionej witryny Local i Chromium Playwrighta. Właściciel uruchomił ją dwukrotnie w zwykłym terminalu: oba przebiegi były zielone (2/2). Ręczny przegląd zrzutów docelowego widoku również przeszedł. Automatyczna bramka nadal nie obejmuje ustawień administratora ani produkcji.
+
+**Moje wyceny — kontrola dostępu:** `php tests/saved-quotes.test.php` sprawdza odmowę dla obcego właściciela i innego typu treści oraz regułę kwoty po stronie serwera. Test nie zastępuje prób zapisu, edycji i usunięcia w lokalnym WordPressie.

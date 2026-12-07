@@ -55,6 +55,7 @@ Text Domain: pracownia-www
 /* Stany interakcji kalkulatora: wspólny kolor błędu i czytelny fokus klawiatury. */
 .prw-calculator { --prw-error: #ab3434; }
 .prw-calculator .number-control button:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+.prw-calculator .number-control button:disabled { opacity: .45; cursor: not-allowed; }
 .prw-calculator .prw-email-link:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .prw-calculator .prw-page-count[aria-invalid="true"],
 .prw-calculator .prw-page-count[aria-invalid="true"]:focus { outline: 2px solid var(--prw-error); outline-offset: -2px; }

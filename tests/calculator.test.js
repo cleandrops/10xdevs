@@ -59,7 +59,9 @@ test( 'pakiet bazowy i dopłata są zgodne z regułą z PRD', () => {
   assert.equal( email.address, 'studio@example.test' );
   assert.match( email.subject, /liczba podstron: 2/ );
   assert.match( email.body, /liczbą podstron: 2/ );
-  assert.match( amount( email.body ), /1800 zł/ );
+  assert.match( amount( email.body ), /Pakiet bazowy \(1 podstrona\): 1500 zł/ );
+  assert.match( amount( email.body ), /Dodatkowe podstrony \(1\): 300 zł/ );
+  assert.match( amount( email.body ), /Orientacyjna suma: 1800 zł/ );
 } );
 
 test( 'niepoprawna wartość nie daje wyceny ani aktywnego zapytania', () => {
@@ -85,4 +87,18 @@ test( 'kalkulator korzysta z podanych parametrów', () => {
   const email = message( c.get( '.prw-email-link' ).href );
   assert.equal( email.address, 'nowy@example.test' );
   assert.match( amount( email.body ), /2900 zł/ );
+} );
+
+test( 'przyciski pokazują granice zakresu i wracają po korekcie', () => {
+  const c = calculator();
+  assert.equal( c.get( '.prw-decrease' ).disabled, true );
+  assert.equal( c.get( '.prw-increase' ).disabled, false );
+  c.enter( '12' );
+  assert.equal( c.get( '.prw-decrease' ).disabled, false );
+  assert.equal( c.get( '.prw-increase' ).disabled, true );
+  c.enter( '0' );
+  assert.equal( c.get( '.prw-decrease' ).disabled, false );
+  assert.equal( c.get( '.prw-increase' ).disabled, false );
+  c.enter( '1' );
+  assert.equal( c.get( '.prw-decrease' ).disabled, true );
 } );

@@ -22,7 +22,8 @@ test( 'odwiedzający widzi wycenę i zgodne z nią zapytanie e-mail', async ( { 
   expect( email.pathname ).toBe( settings.contactEmail );
   expect( email.searchParams.get( 'subject' ) ).toContain( `liczba podstron: ${pages}` );
   expect( email.searchParams.get( 'body' ) ).toContain( `liczbą podstron: ${pages}` );
-  expect( numberFromPrice( email.searchParams.get( 'body' ).match( /wycena z kalkulatora: ([^.]*)/ )[ 1 ] ) ).toBe( expected );
+  expect( email.searchParams.get( 'body' ) ).toContain( `Pakiet bazowy (${included} podstron` );
+  expect( numberFromPrice( email.searchParams.get( 'body' ).match( /Orientacyjna suma: ([^\n]*)/ )[ 1 ] ) ).toBe( expected );
   await page.screenshot( { path: testInfo.outputPath( 'desktop.png' ) } );
 } );
 

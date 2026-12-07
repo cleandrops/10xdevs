@@ -3,7 +3,7 @@
   function quote( pages, settings ) {
     if ( ! Number.isInteger( pages ) || pages < 1 || pages > settings.maxPages ) { return null; }
     var extraPages = Math.max( 0, pages - settings.includedPages );
-    return { extraCost: extraPages * settings.extraPagePrice, total: settings.basePrice + extraPages * settings.extraPagePrice };
+    return { extraPages: extraPages, extraCost: extraPages * settings.extraPagePrice, total: settings.basePrice + extraPages * settings.extraPagePrice };
   }
   document.querySelectorAll( '.prw-calculator' ).forEach( function ( card ) {
     var settings = {
@@ -19,9 +19,13 @@
     var extra = card.querySelector( '.prw-extra-price' );
     var total = card.querySelector( '.prw-total' );
     var email = card.querySelector( '.prw-email-link' );
+    var decrease = card.querySelector( '.prw-decrease' );
+    var increase = card.querySelector( '.prw-increase' );
     function render() {
       var pages = Number( input.value );
       var result = input.value.trim() === '' ? null : quote( pages, settings );
+      decrease.disabled = !! result && pages <= 1;
+      increase.disabled = !! result && pages >= settings.maxPages;
       base.textContent = formatter.format( settings.basePrice );
       if ( ! result ) {
         error.hidden = false;
@@ -36,12 +40,12 @@
       total.textContent = formatter.format( result.total );
       email.removeAttribute( 'aria-disabled' );
       var subject = 'Zapytanie o stronę WordPress — liczba podstron: ' + pages;
-      var body = 'Dzień dobry,\n\nInteresuje mnie strona WordPress z liczbą podstron: ' + pages + '.\nOrientacyjna wycena z kalkulatora: ' + formatter.format( result.total ) + '.\nProszę o kontakt i omówienie zakresu.\n\nPozdrawiam';
+      var body = 'Dzień dobry,\n\nInteresuje mnie strona WordPress z liczbą podstron: ' + pages + '.\nPakiet bazowy (' + settings.includedPages + ( settings.includedPages === 1 ? ' podstrona): ' : ' podstrony): ' ) + formatter.format( settings.basePrice ) + '.\nDodatkowe podstrony (' + result.extraPages + '): ' + formatter.format( result.extraCost ) + '.\nOrientacyjna suma: ' + formatter.format( result.total ) + '.\nProszę o kontakt i omówienie zakresu.\n\nPozdrawiam';
       email.href = 'mailto:' + settings.contactEmail + '?subject=' + encodeURIComponent( subject ) + '&body=' + encodeURIComponent( body );
     }
     input.addEventListener( 'input', render );
-    card.querySelector( '.prw-decrease' ).addEventListener( 'click', function () { input.value = String( Math.max( 1, Number( input.value ) - 1 || 1 ) ); render(); } );
-    card.querySelector( '.prw-increase' ).addEventListener( 'click', function () { input.value = String( Math.min( settings.maxPages, Number( input.value ) + 1 || 1 ) ); render(); } );
+    decrease.addEventListener( 'click', function () { input.value = String( Math.max( 1, Math.min( settings.maxPages, Math.trunc( Number( input.value ) - 1 ) || 1 ) ) ); render(); } );
+    increase.addEventListener( 'click', function () { input.value = String( Math.max( 1, Math.min( settings.maxPages, Math.trunc( Number( input.value ) + 1 ) || 1 ) ) ); render(); } );
     render();
   } );
 } )();

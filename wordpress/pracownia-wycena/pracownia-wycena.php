@@ -161,7 +161,7 @@ add_action( 'init', function () {
 		'prw-quote-view',
 		plugins_url( 'view.js', __FILE__ ),
 		array(),
-		'0.1.0',
+		'0.2.0',
 		true
 	);
 	register_block_type( __DIR__, array( 'render_callback' => 'prw_render_quote_calculator' ) );

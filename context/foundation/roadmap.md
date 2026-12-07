@@ -24,8 +24,8 @@ Odwiedzający rozumie, co obejmuje pakiet bazowy i dopłata, wybiera liczbę pod
 | --- | --- | --- | --- |
 | 1 | S-01: jasny zakres pakietu przy wycenie | done locally | brak |
 | 2 | F-01: powtarzalna kontrola kalkulatora | done locally | odblokowuje S-02 i S-03 |
-| 3 | S-02: czytelne zachowanie na granicach liczby podstron | implemented in repo; local verification pending | F-01 wykonane |
-| 4 | S-03: pełniejsze podsumowanie zakresu w e-mailu | implemented in repo; local verification pending | F-01 wykonane; tekst S-01 czeka na akceptację do publikacji |
+| 3 | S-02: czytelne zachowanie na granicach liczby podstron | verified locally; keyboard check pending | F-01 wykonane |
+| 4 | S-03: pełniejsze podsumowanie zakresu w e-mailu | done locally | F-01 wykonane; tekst S-01 czeka na akceptację do publikacji |
 
 ## Baseline
 
@@ -60,13 +60,13 @@ Podstawa: `README.md`, `context/foundation/health-check.md`, `context/deployment
 
 ### S-02 — Odwiedzający łatwo wybiera poprawną liczbę podstron
 
-- **Status:** implemented in repo; local verification pending.
+- **Status:** verified locally; keyboard check pending. Granice 1 i 12 oraz wartość 0 sprawdzono w przeglądarce; testy E2E przeszły po doinstalowaniu przeglądarki Playwrighta.
 - **Efekt:** przyciski ± i pole liczbowe jasno sygnalizują dolną i górną granicę; przy niepoprawnej wartości wynik oraz kontakt nie sugerują prawidłowej wyceny.
 - **Akceptacja:** obsługa klawiaturą i przyciskami działa dla 1, maksimum oraz wartości spoza zakresu; test z F-01 wykrywa regresję. `prd.md`: FR-002, FR-003, „Kryteria sukcesu”.
 
 ### S-03 — Odwiedzający wysyła czytelny zakres zapytania
 
-- **Status:** implemented in repo; local verification pending; tekst S-01 nadal czeka na decyzję właściciela przed publikacją.
+- **Status:** done locally; treść `mailto:` sprawdzono w przeglądarce, a oba testy E2E przeszły. Tekst S-01 nadal czeka na decyzję właściciela przed publikacją.
 - **Efekt:** przygotowany e-mail podaje liczbę podstron, cenę bazową, ewentualną dopłatę i sumę, zgodnie z opisem oferty. Widoczny adres e-mail nadal pozwala skontaktować się bez obsługi `mailto:`.
 - **Akceptacja:** treść linku odpowiada wynikowi na stronie dla wartości w pakiecie i ponad pakietem; kontrola F-01 przechodzi. `prd.md`: FR-005, US-002.
 
@@ -88,7 +88,7 @@ Po F-01 przejść do S-02, następnie S-03. Każdą zmianę sprawdzić lokalnie,
 
 R-01: zasób CRUD „Realizacje” jest zrobiony i sprawdzony lokalnie. Administrator utworzył testowy wpis, odczytał go na stronie głównej i pojedynczej stronie, zmienił tytuł oraz przeniósł go do kosza. Po usunięciu strona główna wróciła do pustego stanu. Implementacja używa natywnego typu treści WordPressa i Gutenberga; szczegóły w `context/changes/realizacje-crud/review.md`. Produkcja nie została zmieniona.
 
-To domyka brakujący rodzaj funkcji wymagany dla Builder, ale M-01 wciąż czeka na S-02 i S-03 oraz końcową kontrolę przepływu. Nie oznaczamy całego MVP jako ukończonego.
+To domyka brakujący rodzaj funkcji wymagany dla Builder, ale M-01 wciąż czeka na sprawdzenie obsługi klawiaturą w S-02 i ocenę tekstu S-01 przed publikacją. Nie oznaczamy całego MVP jako ukończonego.
 
 ## Milestone History
 

@@ -6,4 +6,4 @@ Przed zmianą dwa nowe sprawdzenia kończyły się błędem; po zmianie `node --
 
 2026-12-07: cztery zmienione pliki skopiowano do instalacji Local. W przeglądarce sprawdzono 1 podstronę (1500 zł, przycisk „−” wyłączony), 12 podstron (4800 zł, „+” wyłączony), 0 podstron (komunikat błędu, brak kwoty i aktywnego linku) oraz powrót do 2 podstron (1800 zł). W każdym poprawnym przypadku `mailto:` zawiera zgodne rozbicie ceny i sumę. Widok przywrócono do 1 podstrony. Produkcji nie zmieniano.
 
-`npm run test:e2e` nie uruchomił testów: w środowisku brakuje pliku wykonywalnego Chromium Headless Shell Playwrighta. Pozostaje ponowić tę komendę po dostępności przeglądarki oraz sprawdzić obsługę przycisków i klawiatury. Nie oznaczać całego M-01 jako ukończonego przed tą kontrolą.
+Po doinstalowaniu Chromium Headless Shell użytkownik uruchomił `npm run test:e2e` i potwierdził, że oba testy przeszły. Testy obejmują kwotę i `mailto:` ponad pakietem oraz błędną wartość i korektę na telefonie. Obsługa przycisków i klawiatury pozostaje do osobnego sprawdzenia; M-01 jest nadal otwarty.

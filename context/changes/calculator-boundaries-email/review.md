@@ -2,6 +2,8 @@
 
 Przyciski ± są wyłączane przy dolnej i górnej granicy poprawnego zakresu. Gdy pole ma błędną wartość, oba pozostają dostępne do korekty. E-mail z wyceny podaje cenę bazową, liczbę i koszt dodatkowych podstron oraz sumę.
 
-Przed zmianą dwa nowe sprawdzenia kończyły się błędem; po zmianie `node --test tests/calculator.test.js` przechodzi 4/4. `bash scripts/check-syntax.sh` i `php tests/quote-settings.test.php` także przechodzą. Test E2E został dostosowany do nowej treści e-maila, ale nie został jeszcze uruchomiony na zaktualizowanym lokalnym WordPressie. Pliki w instalacji Local i produkcji nie zostały zaktualizowane w tej sesji.
+Przed zmianą dwa nowe sprawdzenia kończyły się błędem; po zmianie `node --test tests/calculator.test.js` przechodzi 4/4. `bash scripts/check-syntax.sh` i `php tests/quote-settings.test.php` także przechodzą.
 
-Do zamknięcia S-02/S-03: skopiować zmienione pliki do Local, uruchomić `npm run test:e2e`, sprawdzić wartość 1 i maksimum oraz treść `mailto:` w przeglądarce. Nie oznaczać całego M-01 jako ukończonego przed tą kontrolą.
+2026-12-07: cztery zmienione pliki skopiowano do instalacji Local. W przeglądarce sprawdzono 1 podstronę (1500 zł, przycisk „−” wyłączony), 12 podstron (4800 zł, „+” wyłączony), 0 podstron (komunikat błędu, brak kwoty i aktywnego linku) oraz powrót do 2 podstron (1800 zł). W każdym poprawnym przypadku `mailto:` zawiera zgodne rozbicie ceny i sumę. Widok przywrócono do 1 podstrony. Produkcji nie zmieniano.
+
+`npm run test:e2e` nie uruchomił testów: w środowisku brakuje pliku wykonywalnego Chromium Headless Shell Playwrighta. Pozostaje ponowić tę komendę po dostępności przeglądarki oraz sprawdzić obsługę przycisków i klawiatury. Nie oznaczać całego M-01 jako ukończonego przed tą kontrolą.
